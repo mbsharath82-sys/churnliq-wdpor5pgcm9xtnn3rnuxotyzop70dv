@@ -1,0 +1,23 @@
+:root{--bg:#f7f8fa;--ink:#16171a;--sub:rgba(22,23,26,.64);--line:rgba(0,0,0,.09);--acc:#0a7aff;--btn:#16171a;--btnt:#fff;--hov:rgba(0,0,0,.06);--thumb:#16171a;--tht:#fff;--ok:#1fa84a;--warn:#e08a00;--red:#e5372c;--dobg:#16171a;--dot:#fff;--field:rgba(0,0,0,.06);--solid:#fff;--site:#16171a}
+.nav,.cen{left:0;right:0;margin-inline:auto;width:max-content}
+#h1{left:0;right:0;margin-inline:auto;width:min(880px,92vw);text-align:center;top:62%}
+#h1 h1{font-size:clamp(31px,4.1vw,60px)}#h1 h1 span{display:block}#h1 .lede{margin:16px auto 22px;max-width:34em}
+.cap{left:0;right:0;margin-inline:auto;width:min(760px,90vw);text-align:center;top:66%}.cap h2{font-size:clamp(30px,3.9vw,56px)}.cap .lede{margin:14px auto 0;max-width:36em}
+#say{left:max(40px,calc(50vw - 590px));width:330px;top:47%}#say h2{font-size:clamp(28px,2.9vw,42px)}#say .lede{margin-top:14px;font-size:17px}
+#who{left:max(36px,calc(50vw - 594px));top:calc(47% + 282px)}
+#site{left:calc(50vw - 170px);width:min(760px,calc(50vw + 134px));top:47%}
+#sc{left:max(40px,calc(50vw - 560px));width:400px;top:56%}#sc h2{font-size:clamp(28px,3vw,44px)}#sc .lede{margin-top:14px;font-size:17px}
+#deals{left:max(36px,calc(50vw - 564px));top:calc(56% + 212px)}
+#brief{left:calc(50vw + 60px);width:460px;top:50%;margin-top:-236px}
+#end{left:0;right:0;margin-inline:auto;width:min(620px,92vw);top:47%}#end h2{font-size:clamp(26px,2.7vw,38px)}
+.note{margin-top:10px}.end .note{margin-top:0}
+.in{animation:hi .8s cubic-bezier(.3,0,.1,1) both;animation-delay:calc(var(--i)*18ms)}.out{animation:ho .62s cubic-bezier(.5,0,.7,.4) both;animation-delay:calc(var(--i)*18ms)}.first{animation:none}
+.site .fx.mv,.brief .fx.mv{filter:url(#goo)}
+@keyframes hi{from{filter:blur(11px);opacity:0}45%{opacity:.7}to{filter:blur(0);opacity:1}}@keyframes ho{to{filter:blur(11px);opacity:0}}
+.nar #h1{top:52%}.nar .cap{top:58%}
+.nar #say{left:0;right:0;margin-inline:auto;width:90vw;top:84px;text-align:center}.nar #say .lede,.nar #say .note{display:none}
+.nar #site{left:4vw;width:92vw;top:auto;bottom:122px}.nar #who{left:0;right:0;margin-inline:auto;width:max-content;top:auto;bottom:60px}
+.nar #sc{left:0;right:0;margin-inline:auto;width:90vw;top:78px;text-align:center}.nar #sc .lede,.nar #sc .note{display:none}
+.nar #brief{left:4vw;width:92vw;top:auto;bottom:122px;margin:0}.nar #deals{left:0;right:0;margin-inline:auto;width:max-content;top:auto;bottom:60px}
+.nar #end{top:auto;bottom:64px}
+@media(prefers-reduced-motion:reduce){.in,.out{animation:none}.out{display:none!important}}

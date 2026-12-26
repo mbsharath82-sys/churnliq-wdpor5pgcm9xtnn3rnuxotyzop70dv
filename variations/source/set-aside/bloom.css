@@ -1,0 +1,21 @@
+:root{--bg:#3a0620;--ink:#fff;--sub:rgba(255,255,255,.80);--line:rgba(255,255,255,.20);--acc:#fff;--btn:#fff;--btnt:#4a0a2a;--hov:rgba(255,255,255,.16);--thumb:#fff;--tht:#3b0a22;--thsh:none;--ok:#3ddc78;--warn:#ffc23d;--red:#ff4b41;--dobg:#fff;--dot:#2c0818;--field:rgba(255,255,255,.18);--solid:#4a1030;--site:#c2185b}
+.nav{left:0;right:0;margin-inline:auto;width:max-content}
+#h1{left:max(36px,6vw);bottom:96px;width:min(560px,46vw)}#h1 h1{font-size:clamp(34px,4.5vw,66px);line-height:.99}#h1 h1 span{display:block}#h1 .lede{margin:18px 0 24px;max-width:29em}
+.cap{left:max(36px,6vw);bottom:110px;width:min(440px,36vw)}.cap h2{font-size:clamp(30px,3.7vw,54px);line-height:1}.cap .lede{margin-top:16px}
+.cap.r{left:auto;right:max(36px,5vw);bottom:auto;top:112px;width:min(400px,30vw)}
+#site{left:0;right:0;margin-inline:auto;width:min(720px,58vw);top:50%;margin-top:-172px}
+#who{left:0;right:0;margin-inline:auto;width:max-content;top:50%;margin-top:158px}
+#say{left:0;right:0;margin-inline:auto;width:min(760px,90vw);text-align:center;top:84px}#say h2{font-size:clamp(28px,3.1vw,46px)}
+#say2{left:0;right:0;margin-inline:auto;width:min(620px,90vw);text-align:center;top:50%;margin-top:222px;color:#fff}#say .lede{margin-top:10px}
+#brief{left:max(36px,6vw);top:50%;margin-top:-250px;width:430px}
+#deals{left:max(36px,6vw);top:50%;margin-top:212px}
+#end{left:0;right:0;margin-inline:auto;width:min(600px,92vw);top:50%;margin-top:-212px}#end h2{font-size:clamp(27px,3vw,42px)}
+.site .eb,.site .cta{transition:color .5s,background .5s}
+/* text opens from its middle, the way the flower does */
+.in{animation:bi .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*30ms)}.out{animation:bo .4s ease-in both;animation-delay:calc(var(--i)*12ms)}.first{animation:none}
+@keyframes bi{from{clip-path:circle(0 at 22% 50%);transform:scale(.94)}to{clip-path:circle(130% at 22% 50%);transform:none}}@keyframes bo{to{opacity:0;transform:scale(1.03)}}
+.brief .dot,.seg .dot{box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.nar #h1{left:20px;right:20px;width:auto;bottom:66px}.nar .cap,.nar .cap.r{left:20px;right:20px;width:auto;bottom:74px}.nar .cap.r{bottom:auto;top:78px;text-align:center}.nar .cap.r .lede{display:none}
+.nar #site{width:calc(100vw - 24px);top:auto;bottom:122px;margin-top:0}.nar #who,.nar #deals{left:0;right:0;margin:0 auto;width:max-content;top:auto;bottom:60px}.nar #say{top:74px}.nar #say2{display:none}.nar #say .lede{display:none}
+.nar #brief{left:12px;width:calc(100vw - 24px);top:auto;bottom:122px;margin:0}.nar #end{top:auto;bottom:62px;margin-top:0}
+@media(prefers-reduced-motion:reduce){.in,.out{animation:none}.out{display:none!important}}

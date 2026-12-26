@@ -1,0 +1,20 @@
+:root{--bg:#000;--ink:#f5f5f7;--sub:rgba(235,238,245,.72);--line:rgba(255,255,255,.14);--acc:#fff;--btn:#f5f5f7;--btnt:#000;--hov:rgba(255,255,255,.12);--thumb:rgba(255,255,255,.92);--tht:#000;--thsh:none;--ok:#30d158;--warn:#ffb020;--red:#ff4238;--dobg:rgba(255,255,255,.94);--dot:#000;--field:rgba(255,255,255,.13);--solid:#17181b;--site:#fff}
+h1,h2{font-weight:600}
+.nav{left:0;right:0;margin-inline:auto;width:max-content}
+#h1{left:max(36px,5.5vw);top:max(112px,15vh);width:min(600px,48vw)}#h1 h1{font-size:clamp(34px,4.5vw,68px);line-height:1}#h1 h1 span{display:block}#h1 .lede{margin:20px 0 26px;max-width:27em}
+.cap{left:max(36px,5.5vw);top:max(112px,15vh);width:min(520px,42vw)}.cap h2{font-size:clamp(30px,3.8vw,58px);line-height:1}.cap .lede{margin-top:16px;max-width:27em}
+#site{right:max(28px,4vw);top:50%;margin-top:-120px;width:min(680px,54vw);--ink:#fff}
+.site,.site .url,.site .bd,.site .cal small{color:#fff}.site .bar{border-color:rgba(255,255,255,.12)}.site .url{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}.site .bd{color:rgba(255,255,255,.8)}.site .cal{background:rgba(255,255,255,.08)}.site .cal small{color:rgba(255,255,255,.72)}.slots .fx{background:rgba(255,255,255,.12);box-shadow:none}
+.site .eb,.site .cta{transition:color .6s,background .6s}.site .cta{color:#000}
+#who{right:max(28px,4vw);top:50%;margin-top:218px}
+#brief{left:max(28px,4vw);top:50%;margin-top:-252px;width:430px}#deals{left:max(28px,4vw);top:50%;margin-top:216px}
+#sc{left:auto;right:max(36px,5vw);width:min(470px,36vw);top:96px}
+.ray{left:0;top:0;height:36px;border-radius:18px;padding:0 14px 0 11px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap;margin:-18px 0 0 -14px}
+#end{left:0;right:0;margin-inline:auto;width:min(620px,92vw);top:50%;margin-top:-222px}#end h2{font-size:clamp(28px,3.2vw,44px)}
+/* text arrives as three colours that slide together into one */
+.in{animation:pi .8s cubic-bezier(.16,.9,.25,1) both;animation-delay:calc(var(--i)*26ms)}.out{animation:po .32s ease-in both;animation-delay:calc(var(--i)*10ms)}.first{animation:none}
+@keyframes pi{from{opacity:0;text-shadow:-26px 0 rgba(255,50,40,.9),26px 0 rgba(60,120,255,.9),0 0 rgba(60,255,130,.9)}40%{opacity:1}to{text-shadow:0 0 rgba(255,50,40,0),0 0 rgba(60,120,255,0),0 0 rgba(60,255,130,0)}}@keyframes po{to{opacity:0;text-shadow:22px 0 rgba(255,50,40,.7),-22px 0 rgba(60,120,255,.7)}}
+.nar #h1,.nar .cap,.nar #sc{left:20px;right:20px;width:auto;top:84px}.nar #h1{top:92px}
+.nar #site{right:12px;width:calc(100vw - 24px);top:auto;bottom:122px;margin:0}.nar #who,.nar #deals{left:0;right:0;margin:0 auto;width:max-content;top:auto;bottom:60px}
+.nar #pg .lede,.nar #sc .lede{display:none}.nar #brief{left:12px;width:calc(100vw - 24px);top:auto;bottom:122px;margin:0}.nar #end{top:auto;bottom:62px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){.in,.out{animation:none}.out{display:none!important}}

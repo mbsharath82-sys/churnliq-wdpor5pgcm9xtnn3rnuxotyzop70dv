@@ -1,0 +1,11 @@
+:root{--bg:#fafbfc;--ink:#0d1420;--acc:#0a6cf0;--thumb:#0d1420;--tht:#fff;--ok:#1d9e4b;--warn:#d98200;--red:#e2352a;--solid:#eef3f8}
+.go{background:#0d1420;color:#fff}
+#h1{top:44%;transform:translateY(-60%)}#h1 .lede{margin:20px auto 0;max-width:29em}#cta{top:44%}
+.cp{top:14vh;font-size:clamp(16px,1.2vw,18px);font-weight:600;letter-spacing:-.015em}
+#any,#pg{left:0;right:0;margin-inline:auto;width:min(860px,88vw);text-align:center;top:50%;transform:translateY(-56%)}.pg p{margin-inline:auto}.pg .row{justify-content:center}.pg h2{font-size:clamp(35px,4.9vw,78px)}
+#who{bottom:11vh}
+#sc{top:47%;transform:translateY(-56%);width:min(720px,88vw)}#deals{bottom:11vh}
+#end{top:38%;transform:translateY(-60%)}#end .pl{margin-top:26px}#end .sm{font-size:15px;margin-top:14px}#ask{top:0}#msg{bottom:9vh}
+.nar #who,.nar #deals{bottom:62px}.nar .cp{top:88px}.nar .pg .row{flex-wrap:wrap;gap:10px 18px}.nar #msg{bottom:52px}
+.pg .eb{margin:0 auto 12px}
+.nogl:not(.nn) #pg,.nogl.nn #any{opacity:0!important}

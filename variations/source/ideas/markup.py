@@ -1,0 +1,58 @@
+import random
+random.seed(4)
+def strike(x0,y0,x1,y1,w=9):
+    n=max(3,int(abs(x1-x0)/150));p=[(x0+(x1-x0)*k/n+random.uniform(-6,6),y0+(y1-y0)*k/n+random.uniform(-7,7)) for k in range(n+1)]
+    d=f'M{p[0][0]:.0f} {p[0][1]:.0f}'
+    for k in range(1,len(p)):a,c=p[k-1],p[k];d+=f' Q{(a[0]+c[0])/2:.0f} {(a[1]+c[1])/2+random.uniform(-9,9):.0f} {c[0]:.0f} {c[1]:.0f}'
+    return f'<path d="{d}" stroke-width="{w}"/>'
+def ring(cx,cy,rx,ry,w=6):return f'<path d="M{cx-rx*.82:.0f} {cy-ry*.62:.0f} C{cx-rx*.3:.0f} {cy-ry*1.22:.0f} {cx+rx*1.02:.0f} {cy-ry*1.18:.0f} {cx+rx:.0f} {cy+ry*.06:.0f} C{cx+rx*.98:.0f} {cy+ry*1.2:.0f} {cx-rx*.98:.0f} {cy+ry*1.22:.0f} {cx-rx:.0f} {cy-ry*.02:.0f} C{cx-rx*1.01:.0f} {cy-ry*.86:.0f} {cx-rx*.32:.0f} {cy-ry*1.12:.0f} {cx+rx*.22:.0f} {cy-ry*1.05:.0f}" stroke-width="{w}"/>'
+def arrow(x0,y0,cx,cy,x1,y1,w=6):
+    import math
+    a=math.atan2(y1-cy,x1-cx);h=lambda s:(x1-30*math.cos(a+s),y1-30*math.sin(a+s));p,q=h(.55),h(-.5)
+    return f'<path d="M{x0} {y0} Q{cx} {cy} {x1} {y1} M{p[0]:.0f} {p[1]:.0f} L{x1} {y1} L{q[0]:.0f} {q[1]:.0f}" stroke-width="{w}"/>'
+css='''
+:root{--bg:#dfe1e5;--ink:#0d0e12;--sub:#454a55;--glass:rgba(255,255,255,.34);--shade:rgba(25,32,52,.42);--f:.9;--sat:1;--glow:.30;--red:#ff3524;--pen:#ff3524}
+.pg{height:5330px;background:#dcdfe4}.sheet{position:absolute;left:92px;top:104px;width:1256px;height:5170px;background:#fbfbfc;border-radius:14px;box-shadow:0 30px 80px -30px rgba(30,40,60,.35);overflow:hidden;color:#b3b8c1}
+.sheet *{position:absolute;letter-spacing:-.03em;line-height:1.06}.sheet .bx{background:#edeff2;border-radius:22px}.sheet .l{height:12px;border-radius:6px;background:#e3e6ea}.sheet b{font-weight:600}.sheet .bt{background:#c3c8d0;color:#fbfbfc;border-radius:12px;padding:16px 26px;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.bar2{position:absolute;left:50%;transform:translateX(-50%);top:24px;height:60px;border-radius:30px;display:flex;align-items:center;gap:24px;padding:0 8px 0 26px;font-weight:600;font-size:17px;z-index:9;width:760px}.bar2 .ic{display:flex;gap:20px;margin:0 auto}.bar2 svg{width:23px;height:23px;fill:none;stroke:#30343d;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.bar2 .on{stroke:var(--pen)}.bar2 .btn{background:#0d0e12;color:#fff;height:44px}
+.pen{position:absolute;left:0;top:0;width:1440px;height:5560px;fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.p2{z-index:6}
+.h{position:absolute;font-family:"Bradley Hand","Noteworthy",cursive;font-weight:700;color:var(--pen);font-size:38px;line-height:1.1;letter-spacing:-.01em;z-index:6}
+.g{position:absolute;border-radius:34px;padding:34px 42px;z-index:4;color:var(--ink)}.g h2{font-size:80px;letter-spacing:-.046em;line-height:1.02}.g p{font-size:22px;line-height:1.4;color:#33373f;letter-spacing:-.015em}.g h3{font-size:34px;letter-spacing:-.032em}
+.nt{position:absolute;width:290px;font-size:18px;line-height:1.42;color:#33373f;z-index:5}.nt b{display:block;font-size:24px;color:var(--ink);letter-spacing:-.025em;line-height:1.2;margin-bottom:6px;font-weight:600}
+.e2{display:grid;grid-template-columns:110px 1fr;font-size:22px;padding:15px 0;border-top:1.5px solid rgba(20,26,40,.13);letter-spacing:-.018em}.e2 span{color:#5b616d}
+'''
+I=lambda d,c='':f'<svg viewBox="0 0 24 24" class="{c}"><path d="{d}"/></svg>'
+tool=I('M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.9 0l.5.5a2 2 0 0 1 0 2.9L8.6 18.8zM14.5 6.2l3.3 3.3','on')+I('M5 6V4.5h14V6M12 4.5v15M9 19.5h6')+I('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.3 15.3 20 20')+I('M4.5 6.5h15v11h-15z')
+sh=f'''<b style="left:48px;top:44px;font-size:22px">Logo</b><span style="right:210px;top:46px;font-size:17px;word-spacing:26px">Product Solutions Resources Pricing</span><span class="bt" style="right:44px;top:32px;font-size:16px;padding:14px 20px">Get started</span>
+<b style="left:78px;top:206px;width:1100px;text-align:center;font-size:118px;letter-spacing:-.05em;line-height:1">The all-in-one platform for modern teams</b>
+<span style="left:278px;top:566px;width:700px;text-align:center;font-size:24px;line-height:1.4">Streamline your workflow, boost productivity and unlock growth with one powerful solution.</span><span class="bt" style="left:430px;top:672px">Get started</span><span class="bt" style="left:592px;top:672px;background:#e6e9ed;color:#aab0ba">Book a demo</span>
+<div class="bx" style="left:88px;top:830px;width:1080px;height:270px"></div>
+<b style="left:78px;top:1240px;width:1100px;text-align:center;font-size:66px">Welcome to your homepage</b>
+<div style="left:150px;top:1370px;width:836px;height:760px;border:2px solid #e3e6ea;border-radius:26px"></div><b style="left:210px;top:1440px;width:840px;font-size:76px;letter-spacing:-.045em">Scheduling software for modern teams.</b><span style="left:210px;top:1650px;width:740px;font-size:25px;line-height:1.42">Everything you need to plan, manage and optimise your workforce, all in one place.</span><span class="bt" style="left:210px;top:1790px;font-size:22px;padding:20px 30px">Book a demo</span><span style="left:210px;top:1925px;font-size:25px">45 minutes with sales, Monday 9:00</span>
+<b style="left:78px;top:2240px;width:1100px;text-align:center;font-size:44px">Trusted by leading teams</b>{''.join(f'<div class="bx" style="left:{96+k*216}px;top:2330px;width:196px;height:82px"></div>' for k in range(5))}
+<b style="left:140px;top:2620px;width:980px;text-align:center;font-size:84px;letter-spacing:-.045em">“A total game changer for our business!”</b><div class="bx" style="left:530px;top:2830px;width:60px;height:60px;border-radius:50%"></div><span style="left:606px;top:2850px;font-size:21px">Happy Customer</span>
+<b style="left:78px;top:3790px;width:1100px;text-align:center;font-size:66px">Simple, transparent pricing</b>{''.join(f'<div class="bx" style="left:{88+k*368}px;top:3910px;width:344px;height:430px"></div><b style="left:{122+k*368}px;top:3946px;font-size:28px">{a}</b><b style="left:{122+k*368}px;top:4000px;font-size:50px">Contact us</b>'+''.join(f'<div class="l" style="left:{122+k*368}px;top:{4210+j*30}px;width:{[230,190,250][j]}px"></div>' for j in range(3)) for k,a in enumerate(('Basic','Business','Enterprise')))}
+<b style="left:78px;top:4640px;width:1100px;text-align:center;font-size:92px;letter-spacing:-.045em">Ready to get started?</b><span class="bt" style="left:560px;top:4775px">Get started</span>'''
+pen1='<svg class="pen">'+strike(190,378,1250,362,11)+strike(270,496,1170,504,11)+strike(420,1382,1040,1366,9)+strike(300,1590,1060,1572,10)+strike(300,1668,780,1660,10)+strike(470,2368,980,2358,8)+strike(280,2776,1180,2752,10)+strike(330,2862,1090,2856,10)+''.join(strike(212+k*368,4134,470+k*368,4122,9) for k in range(3))+strike(330,3930,1120,3916,9)+strike(300,4796,1150,4780,11)+'</svg>'
+pen2='<svg class="pen p2">'+arrow(1290,250,1345,300,1262,372)+arrow(316,1080,236,1190,270,1440)+arrow(1330,3040,1385,3110,1262,3190)+arrow(334,3650,214,3660,232,3560)+arrow(1150,4570,1290,4530,1240,4430)+'</svg>'
+b=f'''<div class="sheet">{sh}</div>{pen1}{pen2}
+<nav class="lg bar2" data-b="30" data-s="50"><span>Churnaut</span><div class="ic">{tool}</div><a class="btn s">{RQ}</a></nav>
+<div class="h" style="left:560px;top:206px;transform:rotate(-2deg);width:760px;font-size:42px">Who is this for? Everyone, so no one.</div>
+<div class="lg g" style="left:112px;top:596px;width:1216px;transform:rotate(-1.4deg);padding:50px 58px 56px" data-b="60" data-s="120"><h2 style="font-size:88px">Your CRM knows who they are.<br>Your website should too.</h2></div>
+<div class="h" style="left:330px;top:996px;transform:rotate(-2deg);width:900px;font-size:50px">Say you emailed Nora at a dental clinic.<br>She clicks. Here’s your page, fixed for her.</div>
+<div class="lg g" style="left:258px;top:1640px;width:830px;transform:rotate(-1.1deg);padding:30px 44px 36px" data-b="54" data-s="110"><h2>Fill tomorrow’s empty chairs tonight.</h2></div>
+<div class="lg g" style="left:300px;top:1886px;width:660px;padding:18px 32px 20px;border-radius:28px;transform:rotate(.7deg)"><p>When a patient cancels, the next one on the list gets the slot.</p></div>
+<div class="lg g" style="left:276px;top:1986px;width:330px;padding:14px;border-radius:44px;transform:rotate(-1.4deg)"><span class="btn" style="background:#0d0e12;color:#fff;width:100%;height:60px;border-radius:30px;font-size:23px">See a clinic day</span></div>
+<div class="lg g" style="left:300px;top:2106px;width:580px;padding:18px 32px;border-radius:32px;transform:rotate(.5deg)"><h3 style="font-size:30px">20 minutes with Sam, Tuesday 8:30</h3></div>
+<div class="nt" style="left:1118px;top:1500px;width:226px"><b>How you know it’s Nora</b>You sent her a tracked link. Nobody else has it, so there’s no guessing from IP addresses.</div>
+<div class="nt" style="left:1118px;top:1748px;width:226px"><b>Who decides</b>You do. “When industry is Dental, use these words.”</div>
+<div class="nt" style="left:1118px;top:1988px;width:226px"><b>How it gets there</b>One snippet on the site you already have. No rebuild.</div>
+<div class="lg g" style="left:150px;top:2440px;width:1140px;transform:rotate(-.8deg);display:flex;align-items:center;justify-content:space-between;padding:30px 50px" data-b="50" data-s="100"><h3 style="font-size:25px;width:150px;color:#4b505b;letter-spacing:-.02em">Works with your CRM</h3>{''.join(f'<h2 style="font-size:50px">{c}</h2>' for c in('HubSpot','Pipedrive','Zoho','Close'))}</div>
+<div class="h" style="left:660px;top:3004px;transform:rotate(-2deg);width:700px;font-size:42px">Skip the quote. What did Theo do?</div>
+<div class="lg g" style="left:196px;top:3078px;width:1050px;transform:rotate(-1deg);padding:44px 56px 46px" data-b="60" data-s="120"><p style="font-weight:600;color:#0d0e12"><i class="dot" style="background:var(--red);width:14px;height:14px;margin-right:10px"></i>Theo, Salt & Fennel, $9,600 <span style="color:#5b616d;font-weight:400">(sample deal, read by Scout AI)</span></p><h2 style="margin:16px 0 26px;font-size:84px">Gone quiet, but still looking.</h2><div class="e2"><span>CRM</span>No reply in 12 days. The quote ends Thursday.</div><div class="e2"><span>Site</span>Opened your pricing page four times this week.</div><div class="e2"><span>Pressure</span><b>Price</b></div><div class="e2"><span>Do now</span><b>Send Theo the one-kitchen price today.</b></div></div>
+<div class="h" style="left:352px;top:3594px;transform:rotate(-2deg);width:880px;font-size:38px">Scout reads your CRM and your site visits together, then marks each deal healthy, warning or red.</div>
+<div class="lg g" style="left:150px;top:4178px;width:1140px;transform:rotate(-1deg);padding:30px 0 34px;display:grid;grid-template-columns:repeat(3,1fr)" data-b="54" data-s="110">{''.join(f'<div style="padding:0 46px"><h3 style="font-size:26px">{a}</h3><h2 style="font-size:88px;margin:2px 0 4px">{p}</h2><p style="font-size:19px">a month{x}</p></div>' for a,p,x in(('Starter','$199',', HubSpot only'),('Growth','$399',''),('Pro','$799','')))}</div>
+<div class="h" style="left:820px;top:4562px;transform:rotate(-3deg);width:420px">Just say the number.</div>
+<div class="lg g" style="left:240px;top:4838px;width:960px;height:132px;border-radius:66px;padding:0 20px 0 54px;transform:rotate(-1.2deg);display:flex;align-items:center;justify-content:space-between" data-b="60" data-s="110"><p style="font-size:34px;color:#5b616d">Work email</p><span class="btn" style="background:var(--pen);color:#fff;height:92px;border-radius:46px;font-size:34px;padding:0 44px;letter-spacing:-.03em">{RQ}</span></div>
+<div class="h" style="left:330px;top:5060px;transform:rotate(-1.5deg);width:800px;font-size:42px;text-align:center">That’s Churnaut. Now picture it on your site.</div>'''
+page('2-markup',css,b)
